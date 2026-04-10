@@ -23,9 +23,7 @@ __global__ void convertGrayscaleKernel(unsigned char* in_d, unsigned char* out_d
         unsigned char g = in_d[offset*channels+1];
         unsigned char b = in_d[offset*channels+2];
 
-        float ratio = 1.0f/3;
-
-        out_d[offset] = r * ratio + b * ratio + g * ratio;
+        out_d[offset] = r * 0.21f + g * 0.72f + b * 0.07f;
     }
 }
 
